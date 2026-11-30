@@ -309,31 +309,10 @@ async function adminLogin() {
     const location = document.getElementById("location").value.trim();
     const update = document.getElementById("update").value.trim();
     const delivery = document.getElementById("estimatedDelivery").value.trim();
-
-    const latitudeInput = document.getElementById("latitude").value.trim();
-    const longitudeInput = document.getElementById("longitude").value.trim();
-
-    const latitude = latitudeInput === "" ? null : Number(latitudeInput);
-    const longitude = longitudeInput === "" ? null : Number(longitudeInput);
-
     const success = document.getElementById("success");
 
     if (!tracking || !status || !location) {
         alert("Please enter the tracking number, status, and location.");
-        return;
-    }
-
-    if ((latitudeInput === "") !== (longitudeInput === "")) {
-        alert("Please enter both latitude and longitude.");
-        return;
-    }
-
-    if (
-        latitude !== null &&
-        (latitude < -90 || latitude > 90 ||
-         longitude < -180 || longitude > 180)
-    ) {
-        alert("Please enter valid GPS coordinates.");
         return;
     }
 
@@ -345,6 +324,32 @@ async function adminLogin() {
     }
 
     try {
+        success.textContent = "Finding shipment location...";
+        success.style.display = "block";
+
+        const url = "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=" +
+            encodeURIComponent(location);
+
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("Location lookup failed.");
+        }
+
+        const results = await response.json();
+
+        if (!results.length) {
+            success.style.display = "none";
+            alert("Location not found. Please enter a more specific location.");
+            return;
+        }
+
+        const latitude = Number(results[0].lat);
+        const longitude = Number(results[0].lon);
+
+        document.getElementById("latitude").value = latitude;
+        document.getElementById("longitude").value = longitude;
+
         await db.collection("shipments").doc(tracking).set({
             trackingNumber: tracking,
             status: status,
@@ -372,12 +377,13 @@ async function adminLogin() {
         document.getElementById("showUpdate").textContent = update;
         document.getElementById("showDelivery").textContent = delivery || "Not set";
 
-        success.textContent = "Shipment information saved successfully.";
+        success.textContent = "Shipment saved successfully. GPS location updated.";
         success.style.display = "block";
 
     } catch (error) {
         console.error("Save shipment error:", error);
-        alert("Unable to save shipment. Check your administrator login and Firebase settings.");
+        success.style.display = "none";
+        alert("Unable to save shipment or retrieve GPS location: " + error.message);
     }
 }
 
