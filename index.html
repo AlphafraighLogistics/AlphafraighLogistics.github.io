@@ -210,6 +210,10 @@ body {
 <!-- Firebase libraries -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
 </head>
 <body>
 <header style="background:#0b2854; text-align:center; padding:25px 15px; width:100%; box-sizing:border-box;">
@@ -289,6 +293,21 @@ body {
                    <div class="value" id="estimatedDelivery">65 Days</div> 
                 </div>
             </div>
+            <h2>Live Shipment Location</h2>
+
+<div id="shipmentMap" style="
+    width: 100%;
+    height: 400px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #d1d5db;
+    margin: 15px 0 25px;
+">
+</div>
+
+<p style="font-size:12px;color:#64748b;">
+    Shipment position is based on the latest GPS coordinates provided by AFL.
+</p>
             <h2>Shipment Progress</h2>
           <div class="timeline" id="shipmentHistory">
                 <div class="event">
@@ -374,6 +393,7 @@ async function trackShipment() {
        document.getElementById("displayTrackingNumber").textContent = shipment.trackingNumber || input;
 
         result.style.display = "block";
+        updateShipmentMap(shipment);
 
         // Update these IDs to match your existing result section.
         const location = document.getElementById("currentLocation");
@@ -481,5 +501,88 @@ const db = firebase.firestore();
         &copy; 2026 Alpha Freight &amp; Logistics. All rights reserved.
     </p>
 </footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+let shipmentMap = null;
+let currentShipmentMarker = null;
+
+let shipmentRoute = null;
+
+function updateShipmentMap(shipment) {
+
+    const origin = [46.4825, 30.7233]; 
+    const destination = [39.1031, -84.5120];
+
+    if (!shipmentMap) {
+
+        shipmentMap = L.map("shipmentMap").setView(origin, 4);
+
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            attribution: '&copy; OpenStreetMap contributors',
+            maxZoom: 19
+        }).addTo(shipmentMap);
+
+        L.marker(origin)
+            .addTo(shipmentMap)
+            .bindPopup("Shipment Origin: Odesa, Ukraine");
+
+        L.marker(destination)
+            .addTo(shipmentMap)
+            .bindPopup("Final Destination: Cincinnati, Ohio, USA");
+
+        shipmentRoute = L.polyline(
+            [origin, destination],
+            {
+                color: "#f26a21",
+                weight: 4,
+                dashArray: "8, 10"
+            }
+        ).addTo(shipmentMap);
+
+    }
+
+    const latitude = Number(shipment.latitude);
+    const longitude = Number(shipment.longitude);
+
+    if (
+        shipment.latitude !== null &&
+        shipment.latitude !== undefined &&
+        shipment.longitude !== null &&
+        shipment.longitude !== undefined &&
+        Number.isFinite(latitude) &&
+        Number.isFinite(longitude) &&
+        latitude >= -90 && latitude <= 90 &&
+        longitude >= -180 && longitude <= 180
+    ) {
+
+        const position = [latitude, longitude];
+
+        if (currentShipmentMarker) {
+            currentShipmentMarker.setLatLng(position);
+        } else {
+            currentShipmentMarker = L.marker(position).addTo(shipmentMap);
+        }
+
+        currentShipmentMarker
+            .bindPopup(
+                "Current Shipment Location: " +
+                (shipment.currentLocation || "Updating")
+            );
+
+        shipmentMap.setView(position, 6);
+
+    } else {
+
+        shipmentMap.fitBounds(shipmentRoute.getBounds(), {
+            padding: [30, 30]
+        });
+
+    }
+
+    setTimeout(function () {
+        shipmentMap.invalidateSize();
+    }, 200);
+}
+</script>
 </body>
 </html>
