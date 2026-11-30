@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 
@@ -316,13 +316,7 @@ async function adminLogin() {
         return;
     }
 
-    if (!auth.currentUser ||
-        !auth.currentUser.email ||
-        auth.currentUser.email.toLowerCase() !== "alphafreightandlogistics@hotmail.com") {
-        alert("Please sign in with the administrator account.");
-        return;
-    }
-
+    
     try {
         success.textContent = "Finding shipment location...";
         success.style.display = "block";
