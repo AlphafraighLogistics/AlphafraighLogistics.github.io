@@ -180,7 +180,21 @@ button:hover {
             id="location"
             value="Atlantic Ocean"
         >
+<label>Current Latitude</label>
+<input
+    type="number"
+    id="latitude"
+    step="any"
+    placeholder="e.g. 36.3650"
+>
 
+<label>Current Longitude</label>
+<input
+    type="number"
+    id="longitude"
+    step="any"
+    placeholder="e.g. -5.1210"
+>
         <label>Latest Update</label>
 <label for="estimatedDelivery">Estimated Delivery Date</label>
 <input type="text" id="estimatedDelivery" placeholder="e.g. 15 October 2026">
@@ -289,18 +303,83 @@ async function adminLogin() {
         error.textContent = "Login failed. Check your email and password.";
     }
 }
-   async function saveShipment() {
+  async function saveShipment() {
     const tracking = document.getElementById("tracking").value.trim().toUpperCase();
     const status = document.getElementById("status").value.trim();
     const location = document.getElementById("location").value.trim();
     const update = document.getElementById("update").value.trim();
-const delivery = document.getElementById("estimatedDelivery").value.trim();
+    const delivery = document.getElementById("estimatedDelivery").value.trim();
+
+    const latitudeInput = document.getElementById("latitude").value.trim();
+    const longitudeInput = document.getElementById("longitude").value.trim();
+
+    const latitude = latitudeInput === "" ? null : Number(latitudeInput);
+    const longitude = longitudeInput === "" ? null : Number(longitudeInput);
+
     const success = document.getElementById("success");
 
     if (!tracking || !status || !location) {
         alert("Please enter the tracking number, status, and location.");
         return;
     }
+
+    if ((latitudeInput === "") !== (longitudeInput === "")) {
+        alert("Please enter both latitude and longitude.");
+        return;
+    }
+
+    if (
+        latitude !== null &&
+        (latitude < -90 || latitude > 90 ||
+         longitude < -180 || longitude > 180)
+    ) {
+        alert("Please enter valid GPS coordinates.");
+        return;
+    }
+
+    if (!auth.currentUser ||
+        !auth.currentUser.email ||
+        auth.currentUser.email.toLowerCase() !== "alphafreightandlogistics@hotmail.com") {
+        alert("Please sign in with the administrator account.");
+        return;
+    }
+
+    try {
+        await db.collection("shipments").doc(tracking).set({
+            trackingNumber: tracking,
+            status: status,
+            currentLocation: location,
+            lastUpdate: update,
+            estimatedDelivery: delivery,
+            latitude: latitude,
+            longitude: longitude,
+
+            history: firebase.firestore.FieldValue.arrayUnion({
+                status: status,
+                currentLocation: location,
+                lastUpdate: update,
+                latitude: latitude,
+                longitude: longitude,
+                updatedAt: new Date().toISOString()
+            }),
+
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+
+        document.getElementById("showTracking").textContent = tracking;
+        document.getElementById("showStatus").textContent = status;
+        document.getElementById("showLocation").textContent = location;
+        document.getElementById("showUpdate").textContent = update;
+        document.getElementById("showDelivery").textContent = delivery || "Not set";
+
+        success.textContent = "Shipment information saved successfully.";
+        success.style.display = "block";
+
+    } catch (error) {
+        console.error("Save shipment error:", error);
+        alert("Unable to save shipment. Check your administrator login and Firebase settings.");
+    }
+}
 
     if (!auth.currentUser ||
         !auth.currentUser.email ||
@@ -360,6 +439,8 @@ async function loadShipment() {
         document.getElementById("tracking").value = shipment.trackingNumber || tracking;
         document.getElementById("status").value = shipment.status || "PROCESSING";
         document.getElementById("location").value = shipment.currentLocation || "";
+        document.getElementById("latitude").value = shipment.latitude ?? "";
+        document.getElementById("longitude").value = shipment.longitude ?? "";
         document.getElementById("update").value = shipment.lastUpdate || "";
         document.getElementById("estimatedDelivery").value = shipment.estimatedDelivery || "";
 
