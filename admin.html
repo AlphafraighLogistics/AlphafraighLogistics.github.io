@@ -1,126 +1,128 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <title>Alpha Freight & Logistics — Admin</title>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
-<title>Alpha Freight & Logistics — Admin</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-<style>
-* {
-    box-sizing: border-box;
-}
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f3f4f6;
+            color: #111827;
+        }
 
-body {
-    margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
-    background: #f3f4f6;
-    color: #111827;
-}
+        header {
+            background: #0b2854;
+            color: white;
+            padding: 24px 18px;
+            text-align: center;
+        }
 
-header {
-    background: #111827;
-    color: white;
-    padding: 24px 18px;
-    text-align: center;
-}
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
 
-.logo {
-    font-size: 24px;
-    font-weight: 800;
-    letter-spacing: 1px;
-}
+        .subtitle {
+            margin-top: 6px;
+            color: #cbd5e1;
+            font-size: 14px;
+        }
 
-.subtitle {
-    margin-top: 6px;
-    color: #cbd5e1;
-    font-size: 14px;
-}
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 16px;
+        }
 
-.container {
-    max-width: 900px;
-    margin: 30px auto;
-    padding: 0 16px;
-}
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
 
-.card {
-    background: white;
-    padding: 24px;
-    border-radius: 14px;
-    margin-bottom: 20px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-}
+        h1, h2 {
+            margin-top: 0;
+        }
 
-h1, h2 {
-    margin-top: 0;
-}
+        label {
+            display: block;
+            margin-top: 16px;
+            margin-bottom: 7px;
+            font-weight: bold;
+            font-size: 14px;
+        }
 
-label {
-    display: block;
-    margin-top: 16px;
-    margin-bottom: 7px;
-    font-weight: bold;
-    font-size: 14px;
-}
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 15px;
+        }
 
-input,
-select,
-textarea {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #d1d5db;
-    border-radius: 8px;
-    font-size: 15px;
-}
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
 
-textarea {
-    min-height: 110px;
-    resize: vertical;
-}
+        button {
+            margin-top: 20px;
+            padding: 14px 22px;
+            border: none;
+            border-radius: 8px;
+            background: #0b2854;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
 
-button {
-    margin-top: 20px;
-    padding: 14px 22px;
-    border: none;
-    border-radius: 8px;
-    background: #111827;
-    color: white;
-    font-weight: bold;
-    cursor: pointer;
-}
+        button:hover {
+            background: #f26a21;
+        }
 
-button:hover {
-    background: #374151;
-}
+        .success {
+            display: none;
+            margin-top: 15px;
+            padding: 12px;
+            background: #dcfce7;
+            color: #166534;
+            border-radius: 8px;
+        }
 
-.success {
-    display: none;
-    margin-top: 15px;
-    padding: 12px;
-    background: #dcfce7;
-    color: #166534;
-    border-radius: 8px;
-}
+        .info {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 12px;
+        }
 
-.info {
-    background: #f8fafc;
-    padding: 15px;
-    border-radius: 8px;
-    margin-top: 12px;
-}
+        .back {
+            display: inline-block;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
 
-.back {
-    display: inline-block;
-    color: #2563eb;
-    text-decoration: none;
-    font-weight: bold;
-}
-</style>
+        #loginError {
+            color: red;
+            margin-top: 12px;
+        }
+    </style>
 </head>
 
 <body>
@@ -130,23 +132,50 @@ button:hover {
     <div class="subtitle">Admin Shipment Management</div>
 </header>
 
-<div id="adminLogin" style="max-width:400px;margin:30px auto;padding:20px;border:1px solid #ddd;border-radius:10px;">
+<!-- ADMIN LOGIN -->
+
+<div id="adminLogin" style="max-width:400px;margin:30px auto;padding:20px;border:1px solid #ddd;border-radius:10px;background:white;">
+
     <h2>Administrator Login</h2>
+
     <p>Sign in to manage shipments.</p>
 
     <label for="adminEmail">Email Address</label>
-    <input type="email" id="adminEmail" placeholder="Admin email" required style="display:block;width:100%;padding:10px;margin:10px 0;box-sizing:border-box;">
+    <input
+        type="email"
+        id="adminEmail"
+        placeholder="Admin email"
+        autocomplete="username"
+        required
+    >
 
     <label for="adminPassword">Password</label>
-    <input type="password" id="adminPassword" placeholder="Password" required style="display:block;width:100%;padding:10px;margin:10px 0;box-sizing:border-box;">
+    <input
+        type="password"
+        id="adminPassword"
+        placeholder="Password"
+        autocomplete="current-password"
+        required
+    >
 
-    <button type="button" onclick="alert('Login button is connected'); adminLogin()" style="padding:10px 16px;cursor:pointer;">Sign In</button>
+    <button
+        type="button"
+        onclick="window.adminLogin()"
+    >
+        Sign In
+    </button>
 
-    <p id="loginError" style="color:red;"></p>
+    <p id="loginError"></p>
+
 </div>
-    <div class="container">
 
-   <div class="card" id="shipmentAdmin" style="display:none;">
+
+<div class="container">
+
+    <!-- SHIPMENT MANAGER -->
+
+    <div class="card" id="shipmentAdmin" style="display:none;">
+
         <h1>Shipment Manager</h1>
 
         <p>Update shipment information below.</p>
@@ -156,11 +185,13 @@ button:hover {
         <input
             type="text"
             id="tracking"
-            value=""
+            placeholder="Enter tracking number"
         >
-       <button type="button" onclick="loadShipment()">
-    Load Shipment
-</button>
+
+        <button type="button" onclick="loadShipment()">
+            Load Shipment
+        </button>
+
 
         <label>Status</label>
 
@@ -173,40 +204,63 @@ button:hover {
             <option>DELIVERED</option>
         </select>
 
+
         <label>Current Location</label>
 
         <input
             type="text"
             id="location"
             value="Atlantic Ocean"
+            placeholder="Enter current shipment location"
         >
-<label>Current Latitude</label>
-<input
-    type="number"
-    id="latitude"
-    step="any"
-    placeholder="e.g. 36.3650"
->
 
-<label>Current Longitude</label>
-<input
-    type="number"
-    id="longitude"
-    step="any"
-    placeholder="e.g. -5.1210"
->
+
+        <label>Current Latitude</label>
+
+        <input
+            type="number"
+            id="latitude"
+            step="any"
+            placeholder="Automatically populated"
+        >
+
+
+        <label>Current Longitude</label>
+
+        <input
+            type="number"
+            id="longitude"
+            step="any"
+            placeholder="Automatically populated"
+        >
+
+
         <label>Latest Update</label>
-<label for="estimatedDelivery">Estimated Delivery Date</label>
-<input type="text" id="estimatedDelivery" placeholder="e.g. 15 October 2026">
+
         <textarea id="update">Shipment is currently in transit.</textarea>
 
-       <button onclick="saveShipment()">
-    Save Shipment Update
-</button>
 
-<button type="button" onclick="createNewShipment()">
-    Create New Shipment
-</button>
+        <label for="estimatedDelivery">Estimated Delivery Date</label>
+
+        <input
+            type="text"
+            id="estimatedDelivery"
+            placeholder="e.g. 15 October 2026"
+        >
+
+
+        <button type="button" onclick="saveShipment()">
+            Save Shipment Update
+        </button>
+
+        <button type="button" onclick="createNewShipment()">
+            Create New Shipment
+        </button>
+
+        <button type="button" onclick="adminLogout()">
+            Sign Out
+        </button>
+
 
         <div class="success" id="success">
             Shipment information saved successfully.
@@ -214,40 +268,40 @@ button:hover {
 
     </div>
 
+
+    <!-- CURRENT SHIPMENT -->
+
     <div class="card">
 
         <h2>Current Shipment</h2>
 
-       <div class="info">
-    <strong>Tracking Number:</strong>
-    <span id="showTracking"></span>
-</div>
+        <div class="info">
+            <strong>Tracking Number:</strong>
+            <span id="showTracking"></span>
+        </div>
 
         <div class="info">
             <strong>Status:</strong>
-            <span id="showStatus">
-                IN TRANSIT
-            </span>
+            <span id="showStatus">IN TRANSIT</span>
         </div>
 
         <div class="info">
             <strong>Location:</strong>
-            <span id="showLocation">
-                Atlantic Ocean
-            </span>
+            <span id="showLocation">Atlantic Ocean</span>
         </div>
 
         <div class="info">
             <strong>Latest Update:</strong>
-            <span id="showUpdate">
-                Shipment is currently in transit.
-            </span>
-           <p><strong>Estimated Delivery:</strong>
-    <span id="showDelivery">Not set</span>
-</p> 
+            <span id="showUpdate">Shipment is currently in transit.</span>
+        </div>
+
+        <div class="info">
+            <strong>Estimated Delivery:</strong>
+            <span id="showDelivery">Not set</span>
         </div>
 
     </div>
+
 
     <div class="card">
 
@@ -259,7 +313,11 @@ button:hover {
 
 </div>
 
+
 <script>
+
+// FIREBASE CONFIGURATION
+
 const firebaseConfig = {
     apiKey: "AIzaSyDuHMXPUitxR61e3DcDCJYNv9T5j4AuP1U",
     authDomain: "alpha-freight-and-logistics.firebaseapp.com",
@@ -275,152 +333,252 @@ if (!firebase.apps.length) {
 
 const db = firebase.firestore();
 const auth = firebase.auth();
-async function adminLogin() {
+
+const ADMIN_EMAIL = "alphafreightandlogistics@hotmail.com";
+
+
+// CHECK ADMINISTRATOR
+
+function isAdministrator() {
+    return auth.currentUser &&
+        auth.currentUser.email &&
+        auth.currentUser.email.toLowerCase() === ADMIN_EMAIL;
+}
+
+
+// ADMIN LOGIN
+
+window.adminLogin = async function() {
+
     const email = document.getElementById("adminEmail").value.trim();
     const password = document.getElementById("adminPassword").value;
     const error = document.getElementById("loginError");
 
     error.textContent = "";
-    alert("Admin login function started");
-error.textContent = "Connecting to administrator account...";
+
+    if (!email || !password) {
+        error.textContent = "Please enter your email and password.";
+        return;
+    }
+
     try {
-        const result = await auth.signInWithEmailAndPassword(email, password);
+
+        const result = await auth.signInWithEmailAndPassword(
+            email,
+            password
+        );
 
         if (
             !result.user.email ||
-            result.user.email.toLowerCase() !== "alphafreightandlogistics@hotmail.com"
+            result.user.email.toLowerCase() !== ADMIN_EMAIL
         ) {
+
             await auth.signOut();
-            error.textContent = "Access denied. Administrator account required.";
+
+            error.textContent = "Administrator account required.";
+
             return;
         }
 
         document.getElementById("adminLogin").style.display = "none";
+
         document.getElementById("shipmentAdmin").style.display = "block";
+
         alert("Administrator login successful.");
 
     } catch (err) {
+
         console.error("Login error:", err);
-        error.textContent = "Login failed. Check your email and password.";
+
+        error.textContent = "Login failed: " + err.message;
+
     }
+
+};
+
+
+// ADMIN LOGOUT
+
+async function adminLogout() {
+
+    await auth.signOut();
+
+    document.getElementById("adminLogin").style.display = "block";
+
+    document.getElementById("shipmentAdmin").style.display = "none";
+
+    document.getElementById("loginError").textContent = "";
+
 }
-  async function saveShipment() {
+
+
+// AUTOMATIC LOCATION LOOKUP
+
+async function getShipmentCoordinates(location) {
+
+    const url =
+        "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=" +
+        encodeURIComponent(location);
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+        throw new Error("Unable to retrieve location coordinates.");
+    }
+
+    const results = await response.json();
+
+    if (!results.length) {
+        throw new Error(
+            "Location not found. Please enter a more specific location."
+        );
+    }
+
+    return {
+        latitude: Number(results[0].lat),
+        longitude: Number(results[0].lon)
+    };
+
+}
+
+
+// UPDATE CURRENT SHIPMENT DISPLAY
+
+function updateShipmentDisplay(tracking, shipment) {
+
+    document.getElementById("showTracking").textContent =
+        tracking;
+
+    document.getElementById("showStatus").textContent =
+        shipment.status || "";
+
+    document.getElementById("showLocation").textContent =
+        shipment.currentLocation || "";
+
+    document.getElementById("showUpdate").textContent =
+        shipment.lastUpdate || "";
+
+    document.getElementById("showDelivery").textContent =
+        shipment.estimatedDelivery || "Not set";
+
+}
+
+
+// SAVE SHIPMENT UPDATE
+
+async function saveShipment() {
+
     const tracking = document.getElementById("tracking").value.trim().toUpperCase();
-    const status = document.getElementById("status").value.trim();
+
+    const status = document.getElementById("status").value.trim().toUpperCase();
+
     const location = document.getElementById("location").value.trim();
+
     const update = document.getElementById("update").value.trim();
+
     const delivery = document.getElementById("estimatedDelivery").value.trim();
+
     const success = document.getElementById("success");
+
+
+    if (!isAdministrator()) {
+        alert("Please sign in with the administrator account.");
+        return;
+    }
 
     if (!tracking || !status || !location) {
         alert("Please enter the tracking number, status, and location.");
         return;
     }
 
-    
     try {
+
         success.textContent = "Finding shipment location...";
         success.style.display = "block";
 
-        const url = "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=" +
-            encodeURIComponent(location);
+        const coordinates = await getShipmentCoordinates(location);
 
-        const response = await fetch(url);
+        document.getElementById("latitude").value =
+            coordinates.latitude;
 
-        if (!response.ok) {
-            throw new Error("Location lookup failed.");
-        }
+        document.getElementById("longitude").value =
+            coordinates.longitude;
 
-        const results = await response.json();
-
-        if (!results.length) {
-            success.style.display = "none";
-            alert("Location not found. Please enter a more specific location.");
-            return;
-        }
-
-        const latitude = Number(results[0].lat);
-        const longitude = Number(results[0].lon);
-
-        document.getElementById("latitude").value = latitude;
-        document.getElementById("longitude").value = longitude;
 
         await db.collection("shipments").doc(tracking).set({
+
             trackingNumber: tracking,
+
             status: status,
+
             currentLocation: location,
+
             lastUpdate: update,
+
             estimatedDelivery: delivery,
-            latitude: latitude,
-            longitude: longitude,
+
+            latitude: coordinates.latitude,
+
+            longitude: coordinates.longitude,
 
             history: firebase.firestore.FieldValue.arrayUnion({
+
                 status: status,
+
                 currentLocation: location,
+
                 lastUpdate: update,
-                latitude: latitude,
-                longitude: longitude,
+
+                latitude: coordinates.latitude,
+
+                longitude: coordinates.longitude,
+
                 updatedAt: new Date().toISOString()
+
             }),
 
             updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+
         }, { merge: true });
 
-        document.getElementById("showTracking").textContent = tracking;
-        document.getElementById("showStatus").textContent = status;
-        document.getElementById("showLocation").textContent = location;
-        document.getElementById("showUpdate").textContent = update;
-        document.getElementById("showDelivery").textContent = delivery || "Not set";
 
-        success.textContent = "Shipment saved successfully. GPS location updated.";
+        updateShipmentDisplay(tracking, {
+            status: status,
+            currentLocation: location,
+            lastUpdate: update,
+            estimatedDelivery: delivery
+        });
+
+
+        success.textContent =
+            "Shipment saved successfully. Location coordinates updated.";
+
         success.style.display = "block";
 
     } catch (error) {
+
         console.error("Save shipment error:", error);
+
         success.style.display = "none";
-        alert("Unable to save shipment or retrieve GPS location: " + error.message);
+
+        alert("Unable to save shipment: " + error.message);
+
     }
+
 }
 
-    if (!auth.currentUser ||
-        !auth.currentUser.email ||
-        auth.currentUser.email.toLowerCase() !== "alphafreightandlogistics@hotmail.com") {
+
+// LOAD EXISTING SHIPMENT
+
+async function loadShipment() {
+
+    if (!isAdministrator()) {
         alert("Please sign in with the administrator account.");
         return;
     }
 
-    try {
-        await db.collection("shipments").doc(tracking).set({
-            trackingNumber: tracking,
-            status: status,
-            currentLocation: location,
-            lastUpdate: update,
-            estimatedDelivery: delivery,
-            history: firebase.firestore.FieldValue.arrayUnion({
-    status: status,
-    currentLocation: location,
-    lastUpdate: update,
-    updatedAt: new Date().toISOString()
-}),
-            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-        }, { merge: true });
-
-        document.getElementById("showTracking").textContent = tracking;
-        document.getElementById("showStatus").textContent = status;
-        document.getElementById("showLocation").textContent = location;
-        document.getElementById("showUpdate").textContent = update;
-        document.getElementById("showDelivery").textContent = delivery || "Not set";
-
-        success.textContent = "Shipment information saved successfully.";
-        success.style.display = "block";
-
-    } catch (error) {
-        console.error("Save shipment error:", error);
-        alert("Unable to save shipment. Check your administrator login and Firebase settings.");
-    }
-}
-async function loadShipment() {
-    const tracking = document.getElementById("tracking").value.trim().toUpperCase();
+    const tracking =
+        document.getElementById("tracking").value.trim().toUpperCase();
 
     if (!tracking) {
         alert("Please enter a tracking number.");
@@ -428,6 +586,7 @@ async function loadShipment() {
     }
 
     try {
+
         const doc = await db.collection("shipments").doc(tracking).get();
 
         if (!doc.exists) {
@@ -437,64 +596,52 @@ async function loadShipment() {
 
         const shipment = doc.data();
 
-        document.getElementById("tracking").value = shipment.trackingNumber || tracking;
-        document.getElementById("status").value = shipment.status || "PROCESSING";
-        document.getElementById("location").value = shipment.currentLocation || "";
-        document.getElementById("latitude").value = shipment.latitude ?? "";
-        document.getElementById("longitude").value = shipment.longitude ?? "";
-        document.getElementById("update").value = shipment.lastUpdate || "";
-        document.getElementById("estimatedDelivery").value = shipment.estimatedDelivery || "";
 
-       document.getElementById("showTracking").textContent = tracking;
-        document.getElementById("showStatus").textContent = shipment.status || "";
-        document.getElementById("showLocation").textContent = shipment.currentLocation || "";
-        document.getElementById("showUpdate").textContent = shipment.lastUpdate || "";
-        document.getElementById("showDelivery").textContent = shipment.estimatedDelivery || "Not set";
+        document.getElementById("tracking").value =
+            shipment.trackingNumber || tracking;
+
+        document.getElementById("status").value =
+            shipment.status || "PROCESSING";
+
+        document.getElementById("location").value =
+            shipment.currentLocation || "";
+
+        document.getElementById("latitude").value =
+            shipment.latitude ?? "";
+
+        document.getElementById("longitude").value =
+            shipment.longitude ?? "";
+
+        document.getElementById("update").value =
+            shipment.lastUpdate || "";
+
+        document.getElementById("estimatedDelivery").value =
+            shipment.estimatedDelivery || "";
+
+
+        updateShipmentDisplay(tracking, shipment);
 
         alert("Shipment loaded successfully.");
+
     } catch (error) {
+
         console.error("Load shipment error:", error);
-        alert("Unable to load shipment. Check your administrator login and Firebase settings.");
+
+        alert("Unable to load shipment: " + error.message);
+
     }
+
 }
-async function createNewShipment() {
-    if (!auth.currentUser ||
-        !auth.currentUser.email ||
-        auth.currentUser.email.toLowerCase() !== "alphafreightandlogistics@hotmail.com") {
-        alert("Please sign in with the administrator account.");
-        return;
-    }
 
-    const year = new Date().getFullYear();
-    const origin = prompt("Enter shipment origin:", "Odesa, Ukraine");
-    if (origin === null || !origin.trim()) return;
 
-    const destination = prompt("Enter shipment destination:", "Cincinnati, Ohio, USA");
-    if (destination === null || !destination.trim()) return;
+// GENERATE LOCATION CODES
 
-    const transportType = prompt("Enter transport type (Sea, Air, or Road):", "Sea");
-    if (transportType === null || !transportType.trim()) return;
+function getLocationCode(place) {
 
-    const status = prompt("Enter shipment status:", "PROCESSING");
-    if (status === null || !status.trim()) return;
-
-    const location = prompt("Enter current location:", origin);
-    if (location === null || !location.trim()) return;
-
-    const update = prompt(
-        "Enter shipment update:",
-        "Shipment information received and processing has begun."
-    );
-    if (update === null) return;
-
-    const delivery = prompt("Enter estimated delivery date:", "");
-    if (delivery === null) return;
-
-    try {
-      function getLocationCode(place) {
     const value = place.toLowerCase();
 
     const codes = {
+
         "odesa": "OD",
         "cincinnati": "CIN",
         "lagos": "LAG",
@@ -507,68 +654,202 @@ async function createNewShipment() {
         "usa": "USA",
         "united states": "USA",
         "united kingdom": "UK"
+
     };
 
     for (const placeName in codes) {
+
         if (value.includes(placeName)) {
             return codes[placeName];
         }
+
     }
 
     const city = place.split(",")[0].trim();
+
     return city.toUpperCase().replace(/[^A-Z]/g, "").slice(0, 3) || "UNK";
+
 }
 
-const originCode = getLocationCode(origin);
-const destinationCode = getLocationCode(destination);
 
-let tracking;
-let exists = true;
+// CREATE NEW SHIPMENT
 
-while (exists) {
-    const suffix = Math.floor(100000 + Math.random() * 900000);
-    tracking = `AFL-${year}-${originCode}-${destinationCode}-${suffix}`;
+async function createNewShipment() {
 
-    const existing = await db.collection("shipments").doc(tracking).get();
-    exists = existing.exists;
-}
+    if (!isAdministrator()) {
+        alert("Please sign in with the administrator account.");
+        return;
+    }
+
+    const year = new Date().getFullYear();
+
+
+    const origin = prompt("Enter shipment origin:", "Odesa, Ukraine");
+
+    if (origin === null || !origin.trim()) return;
+
+
+    const destination = prompt(
+        "Enter shipment destination:",
+        "Cincinnati, Ohio, USA"
+    );
+
+    if (destination === null || !destination.trim()) return;
+
+
+    const transportType = prompt(
+        "Enter transport type (Sea, Air, or Road):",
+        "Sea"
+    );
+
+    if (transportType === null || !transportType.trim()) return;
+
+
+    const status = prompt("Enter shipment status:", "PROCESSING");
+
+    if (status === null || !status.trim()) return;
+
+
+    const location = prompt("Enter current location:", origin);
+
+    if (location === null || !location.trim()) return;
+
+
+    const update = prompt(
+        "Enter shipment update:",
+        "Shipment information received and processing has begun."
+    );
+
+    if (update === null) return;
+
+
+    const delivery = prompt("Enter estimated delivery date:", "");
+
+    if (delivery === null) return;
+
+
+    try {
+
+        const coordinates = await getShipmentCoordinates(location);
+
+        const originCode = getLocationCode(origin);
+
+        const destinationCode = getLocationCode(destination);
+
+        let tracking;
+
+        let exists = true;
+
+
+        while (exists) {
+
+            const suffix = Math.floor(100000 + Math.random() * 900000);
+
+            tracking =
+                `AFL-${year}-${originCode}-${destinationCode}-${suffix}`;
+
+            const existing =
+                await db.collection("shipments").doc(tracking).get();
+
+            exists = existing.exists;
+
+        }
+
+
         await db.collection("shipments").doc(tracking).set({
+
             trackingNumber: tracking,
+
             origin: origin.trim(),
+
             destination: destination.trim(),
+
             transportType: transportType.trim(),
+
             status: status.trim().toUpperCase(),
+
             currentLocation: location.trim(),
+
             lastUpdate: update.trim(),
+
             estimatedDelivery: delivery.trim(),
+
+            latitude: coordinates.latitude,
+
+            longitude: coordinates.longitude,
+
             history: [{
+
                 status: status.trim().toUpperCase(),
+
                 currentLocation: location.trim(),
+
                 lastUpdate: update.trim(),
+
+                latitude: coordinates.latitude,
+
+                longitude: coordinates.longitude,
+
                 updatedAt: new Date().toISOString()
+
             }],
+
             createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+
             updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+
         });
 
+
         document.getElementById("tracking").value = tracking;
-        document.getElementById("status").value = status.trim().toUpperCase();
-        document.getElementById("location").value = location.trim();
-        document.getElementById("update").value = update.trim();
-        document.getElementById("estimatedDelivery").value = delivery.trim();
 
-        document.getElementById("showTracking").textContent = tracking;
-        document.getElementById("showStatus").textContent = status.trim().toUpperCase();
-        document.getElementById("showLocation").textContent = location.trim();
-        document.getElementById("showUpdate").textContent = update.trim();
-        document.getElementById("showDelivery").textContent = delivery.trim() || "Not set";
+        document.getElementById("status").value =
+            status.trim().toUpperCase();
 
-        alert("New shipment created successfully!\nTracking Number: " + tracking);
+        document.getElementById("location").value =
+            location.trim();
+
+        document.getElementById("latitude").value =
+            coordinates.latitude;
+
+        document.getElementById("longitude").value =
+            coordinates.longitude;
+
+        document.getElementById("update").value =
+            update.trim();
+
+        document.getElementById("estimatedDelivery").value =
+            delivery.trim();
+
+
+        updateShipmentDisplay(tracking, {
+
+            status: status.trim().toUpperCase(),
+
+            currentLocation: location.trim(),
+
+            lastUpdate: update.trim(),
+
+            estimatedDelivery: delivery.trim()
+
+        });
+
+
+        alert(
+            "New shipment created successfully!\nTracking Number: " + tracking
+        );
+
+
     } catch (error) {
+
         console.error("Create shipment error:", error);
-        alert("Unable to create shipment. Check your administrator login and Firebase settings.");
+
+        alert("Unable to create shipment: " + error.message);
+
     }
+
 }
+
 </script>
 
 </body>
