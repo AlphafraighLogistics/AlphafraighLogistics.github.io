@@ -281,7 +281,7 @@ async function adminLogin() {
     const error = document.getElementById("loginError");
 
     error.textContent = "";
-
+error.textContent = "Connecting to administrator account...";
     try {
         const result = await auth.signInWithEmailAndPassword(email, password);
 
